@@ -39,6 +39,12 @@ updates:
       # change of its own rather than a dependency update.
       - dependency-name: "OrchardCore*"
         update-types: ["version-update:semver-major"]
+      # The unit tests target .NET 6. With newer majors of these two, `dotnet test` finds no
+      # tests and still succeeds.
+      - dependency-name: "xunit.runner.visualstudio"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "coverlet.collector"
+        update-types: ["version-update:semver-major"]
     groups:
       nuget-ecosystem:
         patterns:
